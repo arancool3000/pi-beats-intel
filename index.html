@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Raspberry Pi just beat a Core i9</title>
+<meta name="description" content="One Raspberry Pi 500+, no overclock, no extras: faster than 41 Intel Core chips, each in at least one like-for-like test. Every number has a source.">
+<meta property="og:title" content="A Raspberry Pi just beat a Core i9"><meta property="og:description" content="No overclock. No extras. 41 Intel Core chips beaten, each in at least one like-for-like test.">
+<style>
+:root{color-scheme:dark;--page:#101010;--surface:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#2e2e2e;--pi:#e24d8b;--them:#5c5c5c}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 20px 80px}a{color:inherit;text-underline-offset:3px}
+header{padding:88px 0 40px}h1{font-size:clamp(44px,10vw,104px);line-height:.95;letter-spacing:-.045em;margin:0 0 24px;font-weight:800;text-wrap:balance}
+.lead{font-size:clamp(19px,2.6vw,25px);max-width:32em;margin:0;color:var(--ink)}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end;margin:52px 0 12px}.duel b{display:block;font-size:clamp(46px,11vw,112px);line-height:1;letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
+.duel .win b{border-bottom:8px solid var(--pi);padding-bottom:10px}.duel .lose b{color:var(--muted);border-bottom:8px solid var(--them);padding-bottom:10px}.duel span{display:block;margin-top:12px;color:var(--muted)}.duel i{font-style:normal;color:var(--muted);padding-bottom:52px}
+.small{font-size:14px;color:var(--muted);max-width:60em}
+h2{font-size:clamp(28px,5vw,44px);letter-spacing:-.03em;line-height:1.05;margin:88px 0 8px}
+section.t{background:var(--surface);border-radius:14px;padding:26px 26px 20px;margin:20px 0}section.t h3{margin:0;font-size:22px;letter-spacing:-.01em}section.t p{margin:4px 0 0}
+code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);word-break:break-word}
+.bars{margin:20px 0 14px;display:grid;gap:2px}.r{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;min-height:26px;border-radius:4px}.r:hover,.r:focus-visible{background:#222;outline:none}
+.r .n{font-size:14px;color:var(--muted);text-align:right;white-space:nowrap}.r.me .n{color:var(--ink);font-weight:700}
+.tr{display:flex;align-items:center;gap:8px;min-width:0}.b{height:16px;border-radius:0 4px 4px 0;background:var(--them);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);flex:none}.me .b{background:var(--pi)}.v{font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}summary{cursor:pointer;color:var(--muted);font-size:14px}table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}td,th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line)}td.num{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;pointer-events:none;background:#000;border:1px solid #444;border-radius:8px;padding:8px 11px;font-size:14px;opacity:0;transition:opacity .12s;z-index:9;max-width:260px}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--muted);margin:14px 0 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+ul{padding-left:1.1em}li{margin:6px 0}pre{background:var(--surface);border-radius:12px;padding:18px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,monospace}
+@media(max-width:560px){.r{grid-template-columns:78px 1fr;gap:8px}section.t{padding:20px 16px}.duel{gap:10px}}
+@media(prefers-reduced-motion:reduce){.b{transition:none}}
+</style></head><body><main>
+<header><h1>A Raspberry Pi just beat a Core&nbsp;i9.</h1>
+<p class="lead">One Raspberry Pi 500+. No overclock, no graphics card, no other computer helping. It is faster than <strong><span id="count">41</span> Intel Core chips</strong>, each in at least one like-for-like test, and every number below has a source.</p>
+<div class="duel"><div class="win"><b data-n="2661">2,661</b><span>Raspberry Pi 500+, one core</span></div><i>vs</i><div class="lose"><b data-n="1270">1,270</b><span>Core i9-9900K, one core</span></div></div>
+<p class="small">sysbench 1.0.20, <code>sysbench cpu run</code>, events a second. The i9 was measured at its 3.6 GHz base speed. At its full 5 GHz it would reach about 1,760 by our sum, so the Pi still wins this test by about half.</p></header>
+<h2>The matches</h2><div class="legend"><span><i style="background:var(--pi)"></i>Raspberry Pi 500+</span><span><i style="background:var(--them)"></i>Intel Core</span></div><div id="tests"></div>
+<h2>Where the Pi loses</h2>
+<p>These wins are single jobs that suit the Pi: its cores are quick at dividing, and it has hardware for hashing and for H.265 video that older Intel chips lack. It is <strong>not</strong> a faster computer than an i9.</p>
+<ul><li><strong>Everyday speed:</strong> in Geekbench 6 a Pi 5 gets about 900 on one core and 2,100 on all. A modern Core i5 laptop gets more than twice that.</li>
+<li><strong>Graphics:</strong> glmark2 1,589, against 6,124 for the graphics built into sixth-generation Core chips.</li>
+<li><strong>Web pages and compiling:</strong> clearly slower than any recent Core chip.</li>
+<li><strong>New Intel chips:</strong> from about 2020 on they divide and hash much faster. A 12th-generation i7 reaches about 3,900 in the first test.</li></ul>
+<h2>Try it yourself</h2><p>Two of the tests are one line each:</p>
+<pre>sudo apt install sysbench bc
+sysbench cpu run | grep "events per second"
+time echo "scale=5000; 4*a(1)" | bc -l > /dev/null</pre>
+<p>Or run <a href="https://github.com/arancool3000/pi-beats-intel">the script</a>: it measures your machine and tells you which of these chips it beats. The film test uses <a href="https://github.com/arancool3000/pi5-hevc-vaapi">our open video driver for the Pi 5</a>.</p>
+<p class="small">Measured in December 2026 on a Raspberry Pi 500+ (16 GB, 2.4 GHz) with Ubuntu 26.04 and no monitor connected. The Intel numbers were published by other people on their own machines, so expect a few percent either way. Not connected with Raspberry Pi Ltd or Intel.</p>
+</main><div id="tip" role="status"></div>
+<script>
+// Every number on the page. n: chip, v: score, s: source, w: note. "pi" is measured on one Raspberry Pi 500+ (2.4 GHz, not overclocked).
+const S = {
+  bpb: 'https://github.com/lbeierlieb/bpbench_measurement_study/tree/main/results', tt: 'https://github.com/jsnjack/tt-blog', nf: 'https://github.com/nocnob/notfound', mxn: 'https://mxnlab.net/posts/sysbench_cpu_test/',
+  lui: 'https://github.com/lui5085/benchmark_seminario_so', ceph: 'https://github.com/PhilippTheServer/ceph-cluster-on-a-budget', bc: 'http://tuxshell.blogspot.com/2009/08/bc-as-cpu-benchmark.html', luks: 'https://github.com/nodeg/gedon.org',
+  d9: 'https://forum.doom9.org/showthread.php?p=1717938', eb: 'https://bench.cr.yp.to/results-hash.html', cm: 'https://kreier.github.io/benchmark/CoreMark/',
+  lp: 'https://bugs.launchpad.net/ubuntu/+source/openssl/+bug/1674399', z1: 'https://www.notebookcheck.net/Intel-Core-i7-6567U-Notebook-Processor.149848.0.html', z2: 'https://www.notebookcheck.net/Intel-Core-i7-6560U-Notebook-Processor.149855.0.html',
+  z3: 'https://www.notebookcheck.net/Intel-Core-i7-7Y75-Notebook-Processor.178424.0.html', z4: 'https://www.notebookcheck.net/Intel-Core-i5-8250U-SoC-Benchmarks-and-Specs.242172.0.html'
+};
+const TESTS = [
+  { id: 'one', title: 'Finding prime numbers, one core', unit: 'events a second', more: true, cmd: 'sysbench cpu run', pi: 2661,
+    note: 'sysbench 1.0.20, primes up to 10,000, one thread. The i9-9900K, i7-4790K and i7-9750H rows come from a study that seems to have held some chips at their base speed. At its full 5 GHz the i9 would reach about 1,760 by our sum, still behind.',
+    rows: [['i7-8665U', 1645, 'bpb', 2019], ['i7-8565U', 1554, 'bpb', 2018], ['i7-9850H', 1529, 'bpb', 2019], ['i5-10310U', 1467, 'bpb', 2020], ['i5-10400', 1389, 'tt', 2020], ['i7-9750H', 1357, 'bpb', 2019], ['i5-9400H', 1353, 'tt', 2019], ['i7-6700', 1313, 'nf', 2015], ['i7-4790K', 1292, 'bpb', 2014], ['i9-9900K', 1270, 'bpb', 2018], ['i5-8350U', 1231, 'bpb', 2017], ['i5-7300U', 909, 'bpb', 2017]] },
+  { id: 'all', title: 'Finding prime numbers, every core at once', unit: 'events a second', more: true, cmd: 'sysbench cpu --cpu-max-prime=20000 --threads=$(nproc) run', pi: 4050,
+    note: 'Four Pi cores against all the cores and threads of the other chip. With all 12 threads the i5-10400F wins this one.',
+    rows: [['i5-10400F', 4544, 'lui', 2020], ['i5-9400F', 3121, 'mxn', 2019], ['i7-8550U', 3047, 'mxn', 2017], ['i5-5200U', 983, 'mxn', 2015], ['i5-2410M', 922, 'mxn', 2011]] },
+  { id: 'hard', title: 'Finding bigger primes, one core', unit: 'events a second', more: true, cmd: 'sysbench cpu --cpu-max-prime=20000 run', pi: 1017,
+    note: 'sysbench 1.0.20. The best published run of each chip is shown. New chips win: an i7-12700F reaches 1,399 and an i9-13900K about 1,730.',
+    rows: [['i5-6600', 593, 'ceph', 2015], ['i5-9400F', 545, 'mxn', 2019], ['i5-10400F', 527, 'lui', 2020], ['i7-8550U', 513, 'mxn', 2017], ['i5-3570', 407, 'ceph', 2012], ['i5-5200U', 337, 'mxn', 2015], ['i5-2410M', 295, 'mxn', 2011]] },
+  { id: 'pi', title: '5,000 digits of pi', unit: 'seconds, less is better', more: false, cmd: 'time echo "scale=5000; 4*a(1)" | bc -l', pi: 15.97,
+    note: 'One core. The Intel times were posted by readers of one blog between 2010 and 2021, with the bc of their day. An i7-4770 (14.98 s), i7-7700 (13.80 s) and i9-9900K (11.74 s) are faster.',
+    rows: [['i7-4770', 14.98, 'bc', 2013], ['i5-3570', 17.17, 'bc', 2012], ['i7-3770', 17.87, 'bc', 2012], ['i7-4600U', 18.06, 'bc', 2013], ['i7-3770K', 18.75, 'bc', 2012], ['i7-2600K', 20.22, 'bc', 2011], ['i5-3470', 20.36, 'bc', 2012], ['i7-980X', 22.99, 'bc', 2010], ['i7-2670QM', 25.69, 'bc', 2011], ['i7-960', 25.83, 'bc', 2009], ['i5-760', 32.23, 'bc', 2010], ['i5-540M', 37.11, 'bc', 2010]] },
+  { id: 'film', title: 'Decoding a 4K film', unit: 'frames a second', more: true, cmd: 'the same file, "Beauty", 3840x2160 H.265, 12.3 Mbit/s', pi: 148,
+    note: 'The Pi uses its video chip through our open driver. The Intel numbers are the best software decoders of 2015 on those chips.',
+    rows: [['i7-4790', 94, 'd9', 2014], ['i5-4670K', 85, 'd9', 2013]] },
+  { id: 'sha', title: 'Checking files with SHA-256, one core', unit: 'MB a second', more: true, cmd: 'eBACS / SUPERCOP, the same program on every machine', pi: 1182,
+    note: 'Worked out from the clock ticks per byte that eBACS measured on a Pi 5 and on each Intel chip, giving every Intel chip its top clock speed. Newer Intel chips have the same special instructions and win: an i7-1165G7 (2020) reaches about 2,100.',
+    rows: [['i7-4770', 500, 'eb', 2013], ['i5-6500T', 404, 'eb', 2015], ['i7-4765T', 385, 'eb', 2013], ['i5-3210M', 306, 'eb', 2012], ['i5-3427U', 276, 'eb', 2012]] },
+  { id: 'file', title: 'Checksum of a 5 GB file', unit: 'seconds, less is better', more: false, cmd: 'openssl dgst -sha256 5Gfile', pi: 4.47, note: 'The same file (the same checksum), one core, file already in memory. OpenSSL 3.5.5 on the Pi, 1.0.2g on the i7.', rows: [['i7-6770HQ', 12.38, 'lp', 2016]] },
+  { id: 'zip', title: '7-Zip, every core', unit: 'MIPS', more: true, cmd: '7z b', pi: 13741, note: 'With the monitor plugged in; without it the Pi reached about 15,000, level with an average i5-8250U. The Pi ran 7-Zip 26.00 and the laptops 18.03, which helps the Pi by several percent.', rows: [['i5-8250U', 15262, 'z4', 2017], ['i7-6567U', 9819, 'z1', 2015], ['i7-7Y75', 9657, 'z3', 2016], ['i7-6560U', 8885, 'z2', 2015]] },
+  { id: 'pw', title: 'Password hashing', unit: 'million tries a second', more: true, cmd: 'cryptsetup benchmark, PBKDF2-sha256', pi: 4.02, note: 'cryptsetup 2.8.4 on the Pi.', rows: [['i7-8665U', 2.09, 'luks', 2019]] },
+  { id: 'cm', title: 'CoreMark, every core', unit: 'points', more: true, cmd: 'CoreMark 1.0, gcc -O3', pi: 76370, note: 'On one core the i5-3320M wins, 21,245 to 19,317.', rows: [['i5-3320M', 53450, 'cm', 2012]] }
+];
+
+const f=v=>v>=1000?Math.round(v).toLocaleString('en-GB'):String(v),box=document.getElementById('tests'),tip=document.getElementById('tip');
+for(const t of TESTS){const all=[['Pi 500+',t.pi,null,2025],...t.rows].sort((a,b)=>t.more?b[1]-a[1]:a[1]-b[1]),max=Math.max(...all.map(r=>r[1])),s=document.createElement('section');s.className='t';
+ s.innerHTML=`<h3>${t.title}</h3><p class="small">${t.unit[0].toUpperCase()+t.unit.slice(1)}. <code>${t.cmd.replace(/</g,'&lt;')}</code></p><div class="bars" role="list">${all.map(r=>`<div class="r${r[2]?'':' me'}" role="listitem" tabindex="0" data-r='${JSON.stringify(r)}'><span class="n">${r[0]}</span><span class="tr"><span class="b" data-w="${r[1]/max}"></span><span class="v">${f(r[1])}</span></span></div>`).join('')}</div><p class="small">${t.note}</p>
+ <details><summary>Table and sources</summary><table><tr><th>Chip</th><th>Year</th><th>${t.unit}</th><th>Source</th></tr>${all.map(r=>`<tr><td>${r[0]}</td><td>${r[3]}</td><td class="num">${f(r[1])}</td><td>${r[2]?`<a href="${S[r[2]]}">${new URL(S[r[2]]).hostname}</a>`:'measured by us'}</td></tr>`).join('')}</table></details>`;
+ box.append(s);
+ s.querySelectorAll('.r').forEach(e=>{const r=JSON.parse(e.dataset.r),k=t.more?t.pi/r[1]:r[1]/t.pi,show=(x,y)=>{tip.innerHTML=r[2]?`<strong>${r[0]}</strong> (${r[3]}): ${f(r[1])}<br>${k>=1?`The Pi is ${k.toFixed(k<1.1?2:1)} times as fast`:`Beats the Pi by ${((1/k-1)*100).toFixed(0)}%`}`:`<strong>Raspberry Pi 500+</strong>: ${f(r[1])}`;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-12,x+14)+'px';tip.style.top=Math.max(8,y-54)+'px'};
+  e.onmousemove=v=>show(v.clientX,v.clientY);e.onfocus=()=>{const b=e.getBoundingClientRect();show(b.left+120,b.top)};e.onmouseleave=e.onblur=()=>tip.style.opacity=0})}
+const won=new Set(TESTS.flatMap(t=>t.rows.filter(r=>t.more?t.pi>r[1]:t.pi<r[1]).map(r=>r[0])));document.getElementById('count').textContent=won.size;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fill=s=>s.querySelectorAll('.b').forEach(b=>b.style.width=`calc((100% - 62px) * ${b.dataset.w})`);
+const io='IntersectionObserver'in window&&!still?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fill(e.target);io.unobserve(e.target)}}),{threshold:.12}):null;document.querySelectorAll('section.t').forEach(s=>io?io.observe(s):fill(s));
+if(!still)document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/1100);e.textContent=Math.round(n*(1-(1-k)**3)).toLocaleString('en-GB');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+</script></body></html>
