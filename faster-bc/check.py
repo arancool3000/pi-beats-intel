@@ -18,6 +18,9 @@ while time.time()<end:
     L=[]; m=R.choice([30,60,200,700]) if n%40 else 7000
     for _ in range(300 if m<7000 else 3):
         a,b=num(m),num(m); sc=R.choice([0,1,5,9,18,20,27,50,R.randint(0,m)])
+        if R.random()<.25:	# products that end up a hair under or over a round number: a wrong carry would show here
+            j,K=R.randint(24,300),R.randint(60,700); d=R.randrange(10**(j-1),10**j); c=10**K//d+R.choice([0,0,1,2,-1])
+            if c>10**24: a,b='.'+'0'*R.randint(0,9)+str(c),'.'+str(d); L.append(f'scale={R.randint(0,len(a))}'); L.append(f'({a})*({b})'); continue
         o=R.choice(['*','*','/','/','%','q','^','s'])
         L.append(f'scale={sc}')
         if o=='q' : L.append(f'a={a};b={b};if(b!=0){{q=a/b;q;a-q*b}}')

@@ -117,16 +117,58 @@ fn_div (uint32_t *u, int nu, uint32_t *v, int nv, uint32_t *q)
     }
 }
 
-/* The product of two digit strings, N1LEN+N2LEN+1 digits, to OUT. */
-static void
-fn_mul_digits (const unsigned char *n1, int n1len, const unsigned char *n2, int n2len, unsigned char *out)
+/* Only the limbs of A * B from limb FROM up, worked out from the columns near there. R[FROM-1] and below are
+   not the true limbs. Returns 0 if the columns left out could change a kept limb: then the caller does it in full. */
+static int
+fn_mul_high (const uint32_t *a, int na, const uint32_t *b, int nb, uint32_t *r, int from)
 {
-  int na = FN_LIMBS (n1len), nb = FN_LIMBS (n2len);
-  uint32_t *a = fn_alloc (2 * ((size_t) na + nb)), *b = a + na, *r = b + nb;
+  int first = from - 3, c;	/* two guard limbs below the first kept one, and one to start in */
+  uint64_t carry = 0;
+  if (first <= 0) { fn_mul (a, na, b, nb, r); return 1; }
+  for (c = first; c < na + nb - 1; c++)
+    {
+      int i = c < nb ? 0 : c - nb + 1, end = c < na ? c : na - 1;
+      uint64_t lo = carry % FN_B, hi = carry / FN_B;
+      while (i <= end)
+	{
+	  int stop = end - i > 15 ? i + 15 : end;
+	  uint64_t acc = 0;
+	  for (; i <= stop; i++) acc += (uint64_t) a[i] * b[c - i];
+	  lo += acc % FN_B;
+	  hi += acc / FN_B;
+	}
+      hi += lo / FN_B;
+      r[c] = lo % FN_B;
+      carry = hi;
+    }
+  r[na + nb - 1] = carry;
+  /* What was left out is less than FIRST * B^(FIRST+1) + ..., under (FIRST+2) units of limb FIRST+1. It can only reach
+     limb FROM if limbs FIRST+1 and FIRST+2 are within that of all nines. */
+  return (uint64_t) r[first + 2] * FN_B + r[first + 1] + (uint64_t) first + 2 < (uint64_t) FN_B * FN_B;
+}
+
+/* The product of two digit strings, N1LEN+N2LEN+1 digits, to OUT. The caller throws the last DROP digits away, so they
+   need not be right. */
+static void
+fn_mul_digits (const unsigned char *n1, int n1len, const unsigned char *n2, int n2len, unsigned char *out, int drop)
+{
+  int full = n1len + n2len + 1, na, nb, from;
+  uint32_t *a, *b, *r;
+  while (n1len > 0 && *n1 == 0) { n1++; n1len--; }	/* 0.000...: nothing to multiply there */
+  while (n2len > 0 && *n2 == 0) { n2++; n2len--; }
+  if (n1len == 0 || n2len == 0) { memset (out, 0, full); return; }
+  na = FN_LIMBS (n1len); nb = FN_LIMBS (n2len);
+  a = fn_alloc (2 * ((size_t) na + nb)); b = a + na; r = b + nb;
   fn_pack (n1, n1len, a);
   fn_pack (n2, n2len, b);
-  fn_mul (a, na, b, nb, r);
-  fn_unpack (r, na + nb, out, n1len + n2len + 1);
+  from = drop / 9;
+  if (from >= na + nb) memset (r, 0, (na + nb) * sizeof (uint32_t));
+  else
+    {
+      if (!fn_mul_high (a, na, b, nb, r, from)) fn_mul (a, na, b, nb, r);
+      memset (r, 0, from * sizeof (uint32_t));
+    }
+  fn_unpack (r, na + nb, out, full);
   free (a);
 }
 
@@ -135,8 +177,12 @@ fn_mul_digits (const unsigned char *n1, int n1len, const unsigned char *n2, int 
 static void
 fn_div_digits (const unsigned char *n, int nlen, const unsigned char *d, int dlen, unsigned char *out)
 {
-  int nu = FN_LIMBS (nlen), nv = FN_LIMBS (dlen);
-  uint32_t *u = fn_alloc (2 * (size_t) nu + 3), *v = u + nu + 1, *q = v + nv;
+  int nu, nv, zeros = 0;
+  uint32_t *u, *v, *q;
+  while (nlen > dlen && *n == 0) { n++; nlen--; out[zeros++] = 0; }
+  out += zeros;
+  nu = FN_LIMBS (nlen); nv = FN_LIMBS (dlen);
+  u = fn_alloc (2 * (size_t) nu + 3); v = u + nu + 1; q = v + nv;
   fn_pack (n, nlen, u);
   fn_pack (d, dlen, v);
   fn_div (u, nu, v, nv, q);

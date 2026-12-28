@@ -27,18 +27,23 @@ ul{padding-left:1.1em}li{margin:6px 0}pre{background:var(--surface);border-radiu
 </style></head><body><main>
 <header><h1>A Raspberry Pi just beat a Core&nbsp;i9.</h1>
 <p class="lead">One Raspberry Pi 500+. No overclock, no graphics card, no other computer helping. It is faster than <strong><span id="count">41</span> Intel Core chips</strong>, each in at least one like-for-like test, and every number below has a source.</p>
-<div class="duel"><div class="win"><b data-n="5943">5,943</b><span>Raspberry Pi 500+, all 4 cores</span></div><i>vs</i><div class="lose"><b data-n="3003">3,003</b><span>Core i9-9900K, 8 threads</span></div></div>
+<div class="duel"><div class="win"><b data-n="5451">5,451</b><span>Raspberry Pi 500+, all 4 cores</span></div><i>vs</i><div class="lose"><b data-n="3003">3,003</b><span>Core i9-9900K, 8 threads</span></div></div>
 <p class="small">Megabytes a second of SHA-256, the check that proves a file is undamaged, with OpenSSL 3.5 on both. The i9 has 8 cores and was measured on 8 threads. The Pi has 4 cores.</p></header>
+<h2>Get the fast programs</h2><p>One line, on any 64-bit Linux on a Raspberry Pi. No admin rights, no overclock, nothing in the system is changed.</p>
+<pre>curl -fsSL https://arancool3000.github.io/pi-beats-intel/install.sh | sh</pre>
+<p class="small">You get <code>fastbc</code>, <code>fz</code> (zips with every core), <code>psearch</code> (finds a word in all files) and, on a Pi 5, 500 or 500+, <code>khsum</code> (SHA-256 with every core). Tested on Ubuntu, Debian, Alpine, Fedora and openSUSE, all on a Pi 500+. It makes these jobs faster, not the whole computer. To remove it, put <code>-s -- --remove</code> after <code>sh</code>. <a href="https://github.com/arancool3000/pi-beats-intel/blob/main/install.sh">Read it first</a> if you like.</p>
 <h2>The matches</h2><div class="legend"><span><i style="background:var(--pi)"></i>Raspberry Pi 500+</span><span><i style="background:var(--them)"></i>Intel Core</span></div><div id="tests"></div>
-<h2>Won with better software</h2><p>In the matches above, an i9 beats the Pi at digits of pi. So we rewrote the slow part of the program.</p><div id="soft"></div>
+<h2>Won with better software</h2><p>Some matches the Pi loses with ordinary programs. So we wrote better programs. The answers are the same, to the last digit.</p><div id="soft"></div>
 <h2>Work done for each watt</h2>
 <p>The i9 is faster at most things, but it needs far more electricity. Here is the <strong>whole Pi</strong>, keyboard computer and all, against the <strong>i9 chip alone</strong> at its official 95 watts.</p>
 <section class="t"><table><tr><th>All cores</th><th>Pi 500+</th><th>i9-9900K</th><th>The Pi does</th></tr>
 <tr><td>Geekbench 6, points a watt</td><td class="num">194</td><td class="num">85</td><td class="num">2.3 times as much</td></tr>
 <tr><td>7-Zip, MIPS a watt</td><td class="num">1,424</td><td class="num">560</td><td class="num">2.5 times as much</td></tr>
-<tr><td>SHA-256, MB a second a watt</td><td class="num">616</td><td class="num">32</td><td class="num">19 times as much</td></tr>
 <tr><td>Doing nothing, whole computer</td><td class="num">3.3 W</td><td class="num">58 W</td><td class="num">uses 1/18 of the power</td></tr></table>
-<p class="small">Worked out from published scores and power, not measured in one go. Pi: 1,979 points at 10.2 W and 3.3 W idle, both with the keyboard lights off (<a href="https://magazinmehatronika.com/en/raspberry-pi-500-review/">Magazin Mehatronika</a>), and 9.65 W under stress (<a href="https://www.tomshardware.com/raspberry-pi/raspberry-pi-500-plus-review">Tom's Hardware</a>) for our own 7-Zip and SHA-256 scores. i9: 8,045 points and its best 7-Zip score, 53,166 (<a href="https://www.notebookcheck.net/Intel-Core-i9-9900K-Desktop-Processor-Benchmarks-and-Specs.421329.0.html">Notebookcheck</a>). The 95 W is kind to the i9: <a href="https://www.notebookcheck.net/Intel-Core-i9-9900K-8-cores-16-threads-3-6-GHz-Desktop-CPU-Review.355441.0.html">the same site measured</a> 131 W for the chip and 202 W for the whole PC in an hour of stress. Heavy scientific maths, which suits the i9 best, is not compared here.</p></section>
+<p class="small">Worked out from published scores and power, not measured in one go. Pi: 1,979 points at 10.2 W and 3.3 W idle, both with the keyboard lights off (<a href="https://magazinmehatronika.com/en/raspberry-pi-500-review/">Magazin Mehatronika</a>), and 9.65 W under stress (<a href="https://www.tomshardware.com/raspberry-pi/raspberry-pi-500-plus-review">Tom's Hardware</a>) for our own 7-Zip score. i9: 8,045 points and its best 7-Zip score, 53,166 (<a href="https://www.notebookcheck.net/Intel-Core-i9-9900K-Desktop-Processor-Benchmarks-and-Specs.421329.0.html">Notebookcheck</a>). The 95 W is kind to the i9: <a href="https://www.notebookcheck.net/Intel-Core-i9-9900K-8-cores-16-threads-3-6-GHz-Desktop-CPU-Review.355441.0.html">the same site measured</a> 131 W for the chip and 202 W for the whole PC in an hour of stress. Heavy scientific maths, which suits the i9 best, is not compared here.</p></section>
+<h2>And a quantum computer</h2>
+<p>The biggest number split into its factors with Shor's method on real quantum hardware is <strong>21</strong>, or <strong>35</strong> if you count a run that worked one time in seven. The Pi split <strong>4,<wbr>097,<wbr>774,<wbr>361,<wbr>616,<wbr>387,<wbr>698,<wbr>953,<wbr>283,<wbr>112,<wbr>532,<wbr>497</strong> in 3.1 seconds, with the ordinary <code>factor</code> command.</p>
+<p class="small">Records from <a href="https://rosettaquantum.com/blog/how-many-rsa-keys-have-been-broken-with-a-quantum-computer-en/">Rosetta Quantum</a> and <a href="https://postquantum.com/quantum-security-reference/what-is-shors-algorithm/">PostQuantum</a>. Any computer wins this one today, a cheap phone too. Quantum computers are built for other jobs, and may win this one some day.</p>
 <h2>Where the Pi loses</h2>
 <p>These wins are single jobs that suit the Pi: its cores are quick at dividing, and it has hardware for hashing and for H.265 video that older Intel chips lack. It is <strong>not</strong> a faster computer than an i9.</p>
 <ul><li><strong>The i9 at full stretch:</strong> about four times the Pi's Geekbench 6 score on all cores, 8,045 to 1,979. It also wins at AES encryption, 4.7 to 1.8 GB a second on one core.</li>
@@ -56,6 +61,7 @@ time echo "scale=5000; 4*a(1)" | bc -l > /dev/null</pre>
 <script>
 // Every number on the page. n: chip, v: score, s: source, w: note. "pi" is measured on one Raspberry Pi 500+ (2.4 GHz, not overclocked).
 const S = {
+  own: 'https://github.com/arancool3000/pi-beats-intel/tree/main/faster-bc',
   pf: 'https://github.com/Dementor430/pf-fastwork/issues/3',
   bpb: 'https://github.com/lbeierlieb/bpbench_measurement_study/tree/main/results', tt: 'https://github.com/jsnjack/tt-blog', nf: 'https://github.com/nocnob/notfound', mxn: 'https://mxnlab.net/posts/sysbench_cpu_test/',
   lui: 'https://github.com/lui5085/benchmark_seminario_so', ceph: 'https://github.com/PhilippTheServer/ceph-cluster-on-a-budget', bc: 'http://tuxshell.blogspot.com/2009/08/bc-as-cpu-benchmark.html', luks: 'https://github.com/nodeg/gedon.org',
@@ -64,19 +70,19 @@ const S = {
   z3: 'https://www.notebookcheck.net/Intel-Core-i7-7Y75-Notebook-Processor.178424.0.html', z4: 'https://www.notebookcheck.net/Intel-Core-i5-8250U-SoC-Benchmarks-and-Specs.242172.0.html'
 };
 const TESTS = [
-  { id: 'sha4', title: 'Checking files with SHA-256, every core', unit: 'MB a second', more: true, cmd: 'openssl speed -multi 4 -bytes 16384 -evp sha256', pi: 5943,
-    note: 'Separate 16 KB pieces. The i9 ran its test inside Windows (WSL2), on 8 threads, on a machine that was not perfectly quiet. Even eight times its best one-core score would be 4,384, still less than the Pi. On one core it is 1,495 to 548. Special programs that hash eight pieces at once could narrow the gap or close it.', rows: [['i9-9900K', 3003, 'pf', 2018]] },
-  { id: 'sha1', title: 'SHA-1, one core', unit: 'MB a second', more: true, cmd: 'openssl speed -bytes 2097152 -evp sha1', pi: 1470,
-    note: 'Pieces of 2 MB, as torrents use. With every core the i9 wins, 6,746 to 5,677.', rows: [['i9-9900K', 1167, 'pf', 2018]] },
+  { id: 'sha4', title: 'Checking files with SHA-256, every core', unit: 'MB a second', more: true, cmd: 'tools/hashrace: 256 MB of memory in 16 KB pieces, OpenSSL 3.5', pi: 5451,
+    note: 'The lowest of four runs on the Pi; the highest was 5,711. The i9 ran the same kind of test inside Windows (WSL2), on 8 threads, on a machine that was not perfectly quiet. Even eight times its best one-core score would be 4,384, still less than the Pi. On one core it is 1,441 to 548. Special programs that hash eight pieces at once could narrow the gap or close it.', rows: [['i9-9900K', 3003, 'pf', 2018]] },
+  { id: 'sha1', title: 'SHA-1, one core', unit: 'MB a second', more: true, cmd: 'tools/hashrace: 256 MB of memory in 2 MB pieces, OpenSSL 3.5', pi: 1467,
+    note: 'Pieces of 2 MB, as torrents use. With every core and ordinary programs the i9 wins, 6,746 to about 5,900. See below for what happened next.', rows: [['i9-9900K', 1167, 'pf', 2018]] },
   { id: 'one', title: 'Finding prime numbers, one core', unit: 'events a second', more: true, cmd: 'sysbench cpu run', pi: 2661,
-    note: 'sysbench 1.0.20, primes up to 10,000, one thread. The i9-9900K, i7-4790K and i7-9750H rows come from a study that seems to have held some chips at their base speed. At its full 5 GHz the i9 would reach about 1,760 by our sum, still behind.',
+    note: 'sysbench 1.0.20, primes up to 10,000, one thread. The rows marked github.com/lbeierlieb come from a study that switched turbo off on the i7-4790K and i5-7300U, and the i9-9900K and i7-9750H scores look like base speed too. At its full 5 GHz the i9 would reach about 1,760 by our sum, still behind.',
     rows: [['i7-8665U', 1645, 'bpb', 2019], ['i7-8565U', 1554, 'bpb', 2018], ['i7-9850H', 1529, 'bpb', 2019], ['i5-10310U', 1467, 'bpb', 2020], ['i5-10400', 1389, 'tt', 2020], ['i7-9750H', 1357, 'bpb', 2019], ['i5-9400H', 1353, 'tt', 2019], ['i7-6700', 1313, 'nf', 2015], ['i7-4790K', 1292, 'bpb', 2014], ['i9-9900K', 1270, 'bpb', 2018], ['i5-8350U', 1231, 'bpb', 2017], ['i5-7300U', 909, 'bpb', 2017]] },
   { id: 'all', title: 'Finding prime numbers, every core at once', unit: 'events a second', more: true, cmd: 'sysbench cpu --cpu-max-prime=20000 --threads=$(nproc) run', pi: 4050,
     note: 'Four Pi cores against all the cores and threads of the other chip. With all 12 threads the i5-10400F wins this one.',
     rows: [['i5-10400F', 4544, 'lui', 2020], ['i5-9400F', 3121, 'mxn', 2019], ['i7-8550U', 3047, 'mxn', 2017], ['i5-5200U', 983, 'mxn', 2015], ['i5-2410M', 922, 'mxn', 2011]] },
   { id: 'hard', title: 'Finding bigger primes, one core', unit: 'events a second', more: true, cmd: 'sysbench cpu --cpu-max-prime=20000 run', pi: 1017,
     note: 'sysbench 1.0.20. The best published run of each chip is shown. New chips win: an i7-12700F reaches 1,399 and an i9-13900K about 1,730.',
-    rows: [['i5-6600', 593, 'ceph', 2015], ['i5-9400F', 545, 'mxn', 2019], ['i5-10400F', 527, 'lui', 2020], ['i7-8550U', 513, 'mxn', 2017], ['i5-3570', 407, 'ceph', 2012], ['i5-5200U', 337, 'mxn', 2015], ['i5-2410M', 295, 'mxn', 2011]] },
+    rows: [['i5-6600', 502, 'ceph', 2015], ['i5-9400F', 545, 'mxn', 2019], ['i5-10400F', 527, 'lui', 2020], ['i7-8550U', 513, 'mxn', 2017], ['i5-3570', 407, 'ceph', 2012], ['i5-5200U', 337, 'mxn', 2015], ['i5-2410M', 295, 'mxn', 2011]] },
   { id: 'pi', title: '5,000 digits of pi', unit: 'seconds, less is better', more: false, cmd: 'time echo "scale=5000; 4*a(1)" | bc -l', pi: 15.97,
     note: 'One core. The Intel times were posted by readers of one blog between 2010 and 2021, with the bc of their day. An i7-4770 (14.98 s), i7-7700 (13.80 s) and i9-9900K (11.74 s) are faster.',
     rows: [['i7-4770', 14.98, 'bc', 2013], ['i5-3570', 17.17, 'bc', 2012], ['i7-3770', 17.87, 'bc', 2012], ['i7-4600U', 18.06, 'bc', 2013], ['i7-3770K', 18.75, 'bc', 2012], ['i7-2600K', 20.22, 'bc', 2011], ['i5-3470', 20.36, 'bc', 2012], ['i7-980X', 22.99, 'bc', 2010], ['i7-2670QM', 25.69, 'bc', 2011], ['i7-960', 25.83, 'bc', 2009], ['i5-760', 32.23, 'bc', 2010], ['i5-540M', 37.11, 'bc', 2010]] },
@@ -94,8 +100,10 @@ const TESTS = [
 
 // Software wins: not a like-for-like chip match, so not counted in the number at the top.
 const SOFT = [
-  { id: 'bcnew', title: '5,000 digits of pi, with our faster bc', unit: 'seconds, less is better', more: false, cmd: 'time echo "scale=5000; 4*a(1)" | ./bc -l', pi: 0.85,
-    note: 'The usual bc works on one digit at a time. Ours takes nine at a time and gives exactly the same answers, which took the Pi from 15.98 seconds to 0.85. The i9 time is with the ordinary bc. With ours it would speed up too, and very likely be ahead again. The code is in the faster-bc folder on GitHub.', rows: [['i9-9900K', 11.74, 'bc', 2018], ['i7-7700', 13.80, 'bc', 2017], ['i7-4770', 14.98, 'bc', 2013]] }
+  { id: 'bcnew', title: '5,000 digits of pi', unit: 'seconds, less is better', more: false, cmd: 'time echo "scale=5000; 4*a(1)" | fastbc -l', pi: 0.41,
+    note: 'The Pi runs our fastbc, the others the bc they came with. The M5 is a real MacBook Air we timed ourselves, with the bc 7.0.3 that Apple gives it. Our program took the Pi from 15.98 seconds to 0.41. Give the M5 our program too and it needs 0.15, so this is a win for the program, not the chip.', rows: [['Apple M5', 0.67, 'own', 2025], ['i9-9900K', 11.74, 'bc', 2018], ['i7-7700', 13.80, 'bc', 2017], ['i7-4770', 14.98, 'bc', 2013]] },
+  { id: 'sha1all', title: 'SHA-1, every core', unit: 'MB a second', more: true, cmd: 'tools/hashrace: 256 MB of memory in 2 MB pieces', pi: 8433,
+    note: 'Our routine hashes two pieces at once on each core. The lowest of three runs on the Pi. The i9 used the fastest of the six programs its owner tried, on 8 threads. An i9 program that also does several pieces at once could take this back.', rows: [['i9-9900K', 6746, 'pf', 2018]] }
 ];
 const f=v=>v>=1000?Math.round(v).toLocaleString('en-GB'):String(v),box=document.getElementById('tests'),tip=document.getElementById('tip');
 for(const t of [...TESTS,...SOFT]){const all=[['Pi 500+',t.pi,null,2025],...t.rows].sort((a,b)=>t.more?b[1]-a[1]:a[1]-b[1]),max=Math.max(...all.map(r=>r[1])),s=document.createElement('section');s.className='t';

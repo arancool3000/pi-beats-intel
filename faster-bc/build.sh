@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build.sh - downloads GNU bc 1.07.1, checks it, adds the faster multiply and divide and builds ./bc here. Installs nothing.
+# build.sh - checks the GNU bc 1.07.1 source here, adds the faster multiply and divide and builds ./bc here. Installs nothing.
 # Needs: gcc make ed python3 wget
 set -e; cd "$(dirname "$0")"; f=bc-1.07.1.tar.gz
 [ -f $f ] || wget -q https://ftp.gnu.org/gnu/bc/$f

@@ -7,14 +7,15 @@
 
 | The whole chip, SHA-256 with OpenSSL 3.5 | MB a second |
 |---|---|
-| 🏆 **Raspberry Pi 500+**, 4 cores | **5,943** |
+| 🏆 **Raspberry Pi 500+**, 4 cores | **5,451** |
 | Core i9-9900K, 8 cores, 8 threads | 3,003 |
 
 And it does not stop there:
 
 - 🥇 **Finding primes, one core: 2,661 to the i9-9900K's 1,270** \*
 - ⚡ **2.3 to 2.5 times the i9's work for each watt** in Geekbench 6 and 7-Zip, whole Pi against bare i9 chip
-- 🧠 **[A rewritten `bc`](faster-bc)** does 5,000 digits of pi in 0.85 s. The i9 needs 11.74 s with the ordinary one
+- 🧠 **[A rewritten `bc`](faster-bc)** does 5,000 digits of pi in 0.41 s. The i9 needs 11.74 s with the ordinary one, and an M5 MacBook Air 0.67 s with the one Apple gives it. (With ours the M5 needs 0.15 s: the program wins, not the chip)
+- 🧩 **[Our own SHA-1](tools/hashrace)** on every core: 8,433 MB a second to the i9's 6,746
 - 🔥 **All four Pi cores beat all six cores of an i5-9400F**: 4,050 to 3,121
 - 🎬 **4K film: 148 frames a second**, against 94 for an i7-4790 on the same file
 - 🔐 **Password hashing: 1.9 times an i7-8665U**
@@ -22,6 +23,16 @@ And it does not stop there:
 - 📁 **Checking files with SHA-256: 2.4 times an i7-4770**, core against core
 
 \* That i9 was measured at its 3.6 GHz base speed. At its full 5 GHz it would reach about 1,760 by our sum. The Pi still wins.
+
+## Get the fast programs
+
+One line, on any 64-bit Linux on a Raspberry Pi:
+
+```sh
+curl -fsSL https://arancool3000.github.io/pi-beats-intel/install.sh | sh
+```
+
+No admin rights, no overclock, no system files. You get `fastbc`, `fz` (zips with every core), `psearch` (finds a word in all files) and, on a Pi 5, 500 or 500+, `khsum` (SHA-256 with every core). Tested on Ubuntu, Debian, Alpine, Fedora and openSUSE, all on a Pi 500+. It makes these jobs faster, not the whole computer. Remove it with the same line ending in `| sh -s -- --remove`.
 
 ## Don't believe it? Run it
 
