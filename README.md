@@ -32,7 +32,7 @@ One line, on any 64-bit Linux on a Raspberry Pi:
 curl -fsSL https://arancool3000.github.io/pi-beats-intel/install.sh | sh
 ```
 
-No admin rights, no overclock, no system files. You get `fastbc`, `fz` (zips with every core), `psearch` (finds a word in all files) and, on a Pi 5, 500 or 500+, `khsum` (SHA-256 with every core). Tested on Ubuntu, Debian, Alpine, Fedora and openSUSE, all on a Pi 500+. It makes these jobs faster, not the whole computer. Remove it with the same line ending in `| sh -s -- --remove`.
+No `curl`? Use `wget -qO-` in place of `curl -fsSL`. No admin rights, no overclock, no system files. You get `fastbc`, `fz` (zips with every core), `psearch` (finds a word in all files) and, on a Pi 5, 500 or 500+, `khsum` (SHA-256 with every core). Tested on Ubuntu, Debian, Alpine, Fedora and openSUSE, all on a Pi 500+. It makes these jobs faster, not the whole computer. Remove it with the same line ending in `| sh -s -- --remove`.
 
 ## Don't believe it? Run it
 

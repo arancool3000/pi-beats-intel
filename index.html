@@ -31,6 +31,7 @@ ul{padding-left:1.1em}li{margin:6px 0}pre{background:var(--surface);border-radiu
 <p class="small">Megabytes a second of SHA-256, the check that proves a file is undamaged, with OpenSSL 3.5 on both. The i9 has 8 cores and was measured on 8 threads. The Pi has 4 cores.</p></header>
 <h2>Get the fast programs</h2><p>One line, on any 64-bit Linux on a Raspberry Pi. No admin rights, no overclock, nothing in the system is changed.</p>
 <pre>curl -fsSL https://arancool3000.github.io/pi-beats-intel/install.sh | sh</pre>
+<p class="small">No curl? Use <code>wget -qO- https://arancool3000.github.io/pi-beats-intel/install.sh | sh</code></p>
 <p class="small">You get <code>fastbc</code>, <code>fz</code> (zips with every core), <code>psearch</code> (finds a word in all files) and, on a Pi 5, 500 or 500+, <code>khsum</code> (SHA-256 with every core). Tested on Ubuntu, Debian, Alpine, Fedora and openSUSE, all on a Pi 500+. It makes these jobs faster, not the whole computer. To remove it, put <code>-s -- --remove</code> after <code>sh</code>. <a href="https://github.com/arancool3000/pi-beats-intel/blob/main/install.sh">Read it first</a> if you like.</p>
 <h2>The matches</h2><div class="legend"><span><i style="background:var(--pi)"></i>Raspberry Pi 500+</span><span><i style="background:var(--them)"></i>Intel Core</span></div><div id="tests"></div>
 <h2>Won with better software</h2><p>Some matches the Pi loses with ordinary programs. So we wrote better programs. The answers are the same, to the last digit.</p><div id="soft"></div>
