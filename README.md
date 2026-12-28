@@ -5,21 +5,20 @@
 
 ### 👉 [See every match on the scoreboard](https://arancool3000.github.io/pi-beats-intel/)
 
-| One core against one core, `sysbench cpu run` | Events a second |
+| The whole chip, SHA-256 with OpenSSL 3.5 | MB a second |
 |---|---|
-| 🏆 **Raspberry Pi 500+** | **2,661** |
-| Core i7-8665U | 1,645 |
-| Core i5-10400 | 1,389 |
-| Core i7-9750H | 1,357 |
-| Core i7-4790K | 1,292 |
-| Core i9-9900K | 1,270 * |
+| 🏆 **Raspberry Pi 500+**, 4 cores | **5,943** |
+| Core i9-9900K, 8 cores, 8 threads | 3,003 |
 
 And it does not stop there:
 
+- 🥇 **Finding primes, one core: 2,661 to the i9-9900K's 1,270** \*
+- ⚡ **2.3 to 2.5 times the i9's work for each watt** in Geekbench 6 and 7-Zip, whole Pi against bare i9 chip
+- 🧠 **[A rewritten `bc`](faster-bc)** does 5,000 digits of pi in 0.85 s. The i9 needs 11.74 s with the ordinary one
 - 🔥 **All four Pi cores beat all six cores of an i5-9400F**: 4,050 to 3,121
 - 🎬 **4K film: 148 frames a second**, against 94 for an i7-4790 on the same file
 - 🔐 **Password hashing: 1.9 times an i7-8665U**
-- 🧮 **5,000 digits of pi in 15.97 s**, ahead of an i7-3770K, i7-2600K and i7-980X
+- 🧮 **5,000 digits of pi in 15.97 s with the ordinary `bc`**, ahead of an i7-3770K, i7-2600K and i7-980X
 - 📁 **Checking files with SHA-256: 2.4 times an i7-4770**, core against core
 
 \* That i9 was measured at its 3.6 GHz base speed. At its full 5 GHz it would reach about 1,760 by our sum. The Pi still wins.
@@ -36,7 +35,7 @@ It measures *your* computer and tells you which of these chips it beats. It chan
 
 ## The honest bit
 
-The Pi is **not** a faster computer than an i9. These are single jobs that suit it: its cores are quick at dividing, and it has hardware for hashing and H.265 video that older Intel chips lack.
+The Pi is **not** a faster computer than an i9: in Geekbench 6 on all cores that i9 scores about four times as much, 8,045 to 1,979. These are single jobs that suit it: its cores are quick at dividing, and it has hardware for hashing and H.265 video that older Intel chips lack.
 
 It loses clearly at everyday speed (Geekbench 6: about 900 / 2,100 for a Pi 5), at graphics (glmark2 1,589 against 6,124 for sixth-generation Core graphics), at web pages and at compiling. Intel chips from about 2020 on divide and hash much faster, and a 12th-generation i7 wins the first test with about 3,900.
 
@@ -44,4 +43,4 @@ The Intel numbers were published by other people on their own machines. Every on
 
 The film test uses our open driver for the Pi 5's video chip: [pi5-hevc-vaapi](https://github.com/arancool3000/pi5-hevc-vaapi).
 
-Measured in December 2026 on a Raspberry Pi 500+ (16 GB, 2.4 GHz), Ubuntu 26.04, no monitor connected. Made with the help of Claude (Anthropic). MIT licence. Not connected with Raspberry Pi Ltd or Intel.
+Measured in December 2026 on a Raspberry Pi 500+ (16 GB, 2.4 GHz), Ubuntu 26.04, no monitor connected. Made with the help of Claude (Anthropic). MIT licence, except `faster-bc`, which is GPL like `bc` itself. Not connected with Raspberry Pi Ltd or Intel.
