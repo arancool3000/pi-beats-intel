@@ -35,6 +35,9 @@ ul{padding-left:1.1em}li{margin:6px 0}pre{background:var(--surface);border-radiu
 <p class="small">You get <code>fastbc</code>, <code>fz</code> (zips with every core), <code>psearch</code> (finds a word in all files) and, on a Pi 5, 500 or 500+, <code>khsum</code> (SHA-256 with every core). Tested on Ubuntu, Debian, Alpine, Fedora and openSUSE, all on a Pi 500+. It makes these jobs faster, not the whole computer. To remove it, put <code>-s -- --remove</code> after <code>sh</code>. <a href="https://github.com/arancool3000/pi-beats-intel/blob/main/install.sh">Read it first</a> if you like.</p>
 <h2>Everyday jobs, against an M5 MacBook</h2><p>A real MacBook Air M5 on our desk, using the programs Apple gives it, against the Pi using ours. The same 11,237 files on both, 487 MB, with the same checksums.</p><div id="every"></div>
 <p class="small">The best time of each computer, with the files already in memory. Apple's programs use one core and ours use all four, so this is a win for better programs. The M5 is much the faster chip: with programs like ours it would win. A security app was busy on the Mac and could have cost it 4 to 10%. The <a href="https://github.com/arancool3000/pi-beats-intel/tree/main/tools/race">race script</a> is on GitHub.</p>
+<h2>Rendering a 3D film</h2><p>Blender's fast renderer does not run on the Pi's graphics chip. So we wrote our own, <a href="https://github.com/arancool3000/pifilm">pifilm</a>. This is a real film, the KindleHub intro: 302 frames in 1080p, from the Blender file to the finished video.</p><div id="film3d"></div>
+<p><img src="intro.jpg" alt="Four moments of the film: above from Blender on the M5, below from pifilm on the Pi" style="width:100%;border-radius:12px;display:block"></p>
+<p class="small">Above: Blender on the M5, as the film was made. Below: pifilm on the Pi. The pictures are close, not the same: pifilm takes short cuts that Blender does not. It depends on the film, too. In a very simple scene the M5 wins on its lowest settings, 6.2 seconds to 7.6. And the M5 is far stronger: with a renderer made like ours it would win easily.</p>
 <h2>The matches</h2><div class="legend"><span><i style="background:var(--pi)"></i>Raspberry Pi 500+</span><span><i style="background:var(--them)"></i>Intel Core</span></div><div id="tests"></div>
 <h2>Won with better software</h2><p>Some matches the Pi loses with ordinary programs. So we wrote better programs. The answers are the same, to the last digit.</p><div id="soft"></div>
 <h2>Work done for each watt</h2>
@@ -64,6 +67,7 @@ time echo "scale=5000; 4*a(1)" | bc -l > /dev/null</pre>
 <script>
 // Every number on the page. n: chip, v: score, s: source, w: note. "pi" is measured on one Raspberry Pi 500+ (2.4 GHz, not overclocked).
 const S = {
+  pifilm: 'https://github.com/arancool3000/pifilm',
   race: 'https://github.com/arancool3000/pi-beats-intel/tree/main/tools/race',
   own: 'https://github.com/arancool3000/pi-beats-intel/tree/main/faster-bc',
   pf: 'https://github.com/Dementor430/pf-fastwork/issues/3',
@@ -108,6 +112,9 @@ const EVERY = [
   { id: 'e3', title: 'Zip the folder', unit: 'seconds, less is better', more: false, cmd: 'fz zip, against zip', pi: 2.75, note: "The Pi's zip is a little smaller too, 213 MB to 215. Finder's way (ditto) took 9.50 seconds.", rows: [['M5 MacBook', 7.19, 'race', 2025]] },
   { id: 'e4', title: 'Check every file with SHA-256', unit: 'seconds, less is better', more: false, cmd: 'khsum, against sha256sum', pi: 0.19, note: 'Every checksum is the same on both.', rows: [['M5 MacBook', 0.37, 'race', 2025]] }
 ];
+const FILM3D = [
+  { id: 'f1', title: 'The KindleHub intro, 302 frames', unit: 'seconds, less is better', more: false, cmd: 'pifilm, against Blender 5.1 (EEVEE)', pi: 71, note: 'Lowest is 4 samples, medium is 8, both without ray tracing: then the M5 leaves out the reflections in the floor, which the Pi draws. As made is 24 samples with ray tracing.', rows: [['M5, lowest', 77, 'pifilm', 2025], ['M5, medium', 135, 'pifilm', 2025], ['M5, as made', 506, 'pifilm', 2025]] }
+];
 // Software wins: not a like-for-like chip match, so not counted in the number at the top.
 const SOFT = [
   { id: 'bcnew', title: '5,000 digits of pi', unit: 'seconds, less is better', more: false, cmd: 'time echo "scale=5000; 4*a(1)" | fastbc -l', pi: 0.17,
@@ -118,10 +125,10 @@ const SOFT = [
     note: 'With OpenSSL the Pi gets 5,451. Our routine hashes two pieces at once on each core, 2 MB apart in memory, so each core reads a few long stretches. The lowest of four runs. The i9 used the fastest of the six programs its owner tried, on 8 threads. An i9 program that also does several pieces at once would narrow this a lot.', rows: [['i9-9900K', 3003, 'pf', 2018]] }
 ];
 const f=v=>v>=1000?Math.round(v).toLocaleString('en-GB'):String(v),box=document.getElementById('tests'),tip=document.getElementById('tip');
-for(const t of [...EVERY,...TESTS,...SOFT]){const all=[['Pi 500+',t.pi,null,2025],...t.rows].sort((a,b)=>t.more?b[1]-a[1]:a[1]-b[1]),max=Math.max(...all.map(r=>r[1])),s=document.createElement('section');s.className='t';
+for(const t of [...FILM3D,...EVERY,...TESTS,...SOFT]){const all=[['Pi 500+',t.pi,null,2025],...t.rows].sort((a,b)=>t.more?b[1]-a[1]:a[1]-b[1]),max=Math.max(...all.map(r=>r[1])),s=document.createElement('section');s.className='t';
  s.innerHTML=`<h3>${t.title}</h3><p class="small">${t.unit[0].toUpperCase()+t.unit.slice(1)}. <code>${t.cmd.replace(/</g,'&lt;')}</code></p><div class="bars" role="list">${all.map(r=>`<div class="r${r[2]?'':' me'}" role="listitem" tabindex="0" data-r='${JSON.stringify(r)}'><span class="n">${r[0]}</span><span class="tr"><span class="b" data-w="${r[1]/max}"></span><span class="v">${f(r[1])}</span></span></div>`).join('')}</div><p class="small">${t.note}</p>
  <details><summary>Table and sources</summary><table><tr><th>Chip</th><th>Year</th><th>${t.unit}</th><th>Source</th></tr>${all.map(r=>`<tr><td>${r[0]}</td><td>${r[3]}</td><td class="num">${f(r[1])}</td><td>${r[2]?`<a href="${S[r[2]]}">${new URL(S[r[2]]).hostname}</a>`:'measured by us'}</td></tr>`).join('')}</table></details>`;
- (SOFT.includes(t)?document.getElementById('soft'):EVERY.includes(t)?document.getElementById('every'):box).append(s);
+ (SOFT.includes(t)?document.getElementById('soft'):EVERY.includes(t)?document.getElementById('every'):FILM3D.includes(t)?document.getElementById('film3d'):box).append(s);
  s.querySelectorAll('.r').forEach(e=>{const r=JSON.parse(e.dataset.r),k=t.more?t.pi/r[1]:r[1]/t.pi,show=(x,y)=>{tip.innerHTML=r[2]?`<strong>${r[0]}</strong> (${r[3]}): ${f(r[1])}<br>${k>=1?`The Pi is ${k.toFixed(k<1.1?2:1)} times as fast`:`Beats the Pi by ${((1/k-1)*100).toFixed(0)}%`}`:`<strong>Raspberry Pi 500+</strong>: ${f(r[1])}`;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-12,x+14)+'px';tip.style.top=Math.max(8,y-54)+'px'};
   e.onmousemove=v=>show(v.clientX,v.clientY);e.onfocus=()=>{const b=e.getBoundingClientRect();show(b.left+120,b.top)};e.onmouseleave=e.onblur=()=>tip.style.opacity=0})}
 const won=new Set(TESTS.flatMap(t=>t.rows.filter(r=>t.more?t.pi>r[1]:t.pi<r[1]).map(r=>r[0])));document.getElementById('count').textContent=won.size;

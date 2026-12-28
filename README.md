@@ -10,6 +10,8 @@
 | 🏆 **Raspberry Pi 500+**, 4 cores | **5,451** |
 | Core i9-9900K, 8 cores, 8 threads | 3,003 |
 
+🎬 **A 1080p Blender film, from the file to the video: 71 seconds**, with our own renderer for the Pi's graphics chip, [pifilm](https://github.com/arancool3000/pifilm). Blender on an M5 MacBook Air needs 77 seconds on its lowest settings and 506 as the film was made. The pictures are close, not the same.
+
 **Everyday jobs, against a real MacBook Air M5** with the programs Apple gives it (11,237 files, 487 MB, the same on both, [script](tools/race)):
 
 | Job | 🏆 Pi 500+ with pi-fast | M5 |
