@@ -10,12 +10,23 @@
 | 🏆 **Raspberry Pi 500+**, 4 cores | **5,451** |
 | Core i9-9900K, 8 cores, 8 threads | 3,003 |
 
+**Everyday jobs, against a real MacBook Air M5** with the programs Apple gives it (11,237 files, 487 MB, the same on both, [script](tools/race)):
+
+| Job | 🏆 Pi 500+ with pi-fast | M5 |
+|---|---|---|
+| Search inside every file | **0.06 s** | 0.67 s |
+| Unzip | **0.46 s** | 1.92 s |
+| Zip | **2.75 s** | 7.19 s |
+| Checksum every file | **0.19 s** | 0.37 s |
+
+Our programs use all four cores and Apple's use one, so better programs win here, not the chip.
+
 And it does not stop there:
 
 - 🥇 **Finding primes, one core: 2,661 to the i9-9900K's 1,270** \*
 - ⚡ **2.3 to 2.5 times the i9's work for each watt** in Geekbench 6 and 7-Zip, whole Pi against bare i9 chip
-- 🧠 **[A rewritten `bc`](faster-bc)** does 5,000 digits of pi in 0.41 s. The i9 needs 11.74 s with the ordinary one, and an M5 MacBook Air 0.67 s with the one Apple gives it. (With ours the M5 needs 0.15 s: the program wins, not the chip)
-- 🧩 **[Our own SHA-1](tools/hashrace)** on every core: 8,433 MB a second to the i9's 6,746
+- 🧠 **[A rewritten `bc`](faster-bc)** does 5,000 digits of pi in 0.17 s. The i9 needs 11.74 s with the ordinary one, and an M5 MacBook Air 0.67 s with the one Apple gives it. (With ours the M5 needs 0.05 s: the program wins, not the chip)
+- 🧩 **[Our own hashing](tools/hashrace)** on every core: SHA-256 at 9,916 MB a second to the i9's 3,003, SHA-1 at 7,921 to 6,746
 - 🔥 **All four Pi cores beat all six cores of an i5-9400F**: 4,050 to 3,121
 - 🎬 **4K film: 148 frames a second**, against 94 for an i7-4790 on the same file
 - 🔐 **Password hashing: 1.9 times an i7-8665U**

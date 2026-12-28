@@ -5,7 +5,7 @@
 # Only for your own account: no admin rights, no system files, no speed or heat settings changed.
 set -eu
 BASE=${PI_FAST_URL:-https://arancool3000.github.io/pi-beats-intel/dist}
-SUM=259694cf980c71cf3796a5d555149cc61168dd401d15425172510e8bf8c7f983
+SUM=bbfce7035e86e90af1a5c4b83904663405a1db0ced0dc0e801217a0d284c3703
 DIR=$HOME/.local/share/pi-fast; BIN=$HOME/.local/bin; MARK='# pi-fast'
 RCS="$HOME/.profile $HOME/.bash_profile $HOME/.bashrc $HOME/.zshrc"; FISH=$HOME/.config/fish/conf.d/pi-fast.fish
 say() { printf '%s\n' "$*"; }
@@ -43,7 +43,7 @@ main() {
     say "Open a new terminal (or log in again) so it finds the new commands.";;
   esac
   say "Installed:$L"; say ""
-  say "  fastbc                  the bc calculator, up to 39 times faster on very long numbers"
+  say "  fastbc                  the bc calculator, up to 95 times faster on very long numbers"
   say "  fz zip OUT.zip FOLDER   zips with every core       fz unzip FILE.zip FOLDER"
   say "  psearch WORD FOLDER     finds a word in all files"
   case "$L" in *khsum*) say "  khsum FILES             SHA-256 checksums with every core";; esac
